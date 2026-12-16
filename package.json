@@ -1,0 +1,8 @@
+{
+  "name": "ai-buddy",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"cd backend && venv\\Scripts\\python -m uvicorn app.main:app --reload\" \"npm --prefix frontend run dev\"",
+    "start": "npm run dev"
+  }
+}

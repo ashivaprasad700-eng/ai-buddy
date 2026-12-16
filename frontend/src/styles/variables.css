@@ -1,0 +1,24 @@
+:root {
+  --bg: #000;
+  --surface: #0a0a0a;
+  --surface-2: #111;
+  --surface-3: #1a1a1a;
+  --border: #1f1f1f;
+  --border-strong: #2e2e2e;
+
+  --text: #f5f5f5;
+  --text-dim: #a1a1a1;
+  --text-faint: #6b6b6b;
+  --danger: #ff6b6b;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --sidebar-w: 280px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --glow: 0 0 40px rgba(255, 255, 255, 0.08);
+}

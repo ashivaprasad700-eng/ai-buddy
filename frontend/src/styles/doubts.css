@@ -1,0 +1,232 @@
+/* ───── "Ask a doubt" button under Nova replies ───── */
+.doubt-footer {
+  margin-top: 8px;
+  display: flex;
+}
+
+.doubt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.doubt-btn:hover,
+.doubt-btn.active {
+  color: var(--text);
+  border-color: #666;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.doubt-btn.has-thread {
+  color: var(--text-dim);
+  border-color: #555;
+}
+
+.msg.doubt-active .bubble {
+  border-color: #777;
+}
+
+/* ───── Side panel ───── */
+.doubt-panel {
+  width: 400px;
+  flex-shrink: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--border);
+  background: #050505;
+  animation: doubt-slide-in 0.2s ease-out;
+}
+
+@keyframes doubt-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.doubt-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.doubt-head-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.doubt-title {
+  font-weight: 600;
+}
+
+.doubt-sub {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.doubt-back {
+  display: none;
+}
+
+.doubt-quote {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.doubt-quote-label {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 4px;
+}
+
+.doubt-quote p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.doubt-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+}
+
+.doubt-hint {
+  margin: 24px 4px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+
+.doubt-retry {
+  margin-top: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.doubt-msg {
+  display: flex;
+  margin: 10px 0;
+}
+
+.doubt-msg.user {
+  justify-content: flex-end;
+}
+
+.doubt-bubble {
+  max-width: 92%;
+  padding: 9px 13px;
+  border-radius: 16px;
+  line-height: 1.5;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.doubt-msg.user .doubt-bubble {
+  background: #fff;
+  color: #000;
+  border-bottom-right-radius: 5px;
+  white-space: pre-wrap;
+}
+
+.doubt-msg.assistant .doubt-bubble {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 5px;
+}
+
+.doubt-compose {
+  padding: 8px 12px 12px;
+  border-top: 1px solid var(--border);
+}
+
+.doubt-error {
+  margin-bottom: 6px;
+  color: #ff7b7b;
+  font-size: 12px;
+}
+
+.doubt-compose-box {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+}
+
+.doubt-compose-box:focus-within {
+  border-color: #555;
+}
+
+.doubt-compose-box textarea {
+  flex: 1;
+  resize: none;
+  max-height: 140px;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  line-height: 1.45;
+}
+
+.doubt-note {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-faint);
+  text-align: center;
+}
+
+/* ───── Narrow screens: full-screen panel with a back button ───── */
+@media (max-width: 900px) {
+  .doubt-panel {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    z-index: 60;
+    border-left: none;
+    background: #000;
+  }
+
+  .doubt-back {
+    display: grid;
+  }
+
+  .doubt-close {
+    display: none;
+  }
+}

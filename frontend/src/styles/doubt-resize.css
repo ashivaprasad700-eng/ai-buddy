@@ -1,0 +1,72 @@
+/* Drag handle on the left edge of the doubt panel + the tweaks that make
+   a nova-visual readable inside a narrow doubt bubble. */
+
+.doubt-resize {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: col-resize;
+  z-index: 6;
+  touch-action: none;
+}
+
+/* Visible grip: thin line, brighter while hovered / dragged / focused. */
+.doubt-resize::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 48px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.15s, height 0.15s;
+}
+
+.doubt-resize:hover::after,
+.doubt-resize:focus-visible::after,
+.doubt-resize.dragging::after {
+  background: rgba(122, 162, 255, 0.9);
+  height: 96px;
+}
+
+.doubt-resize:focus-visible {
+  outline: none;
+}
+
+/* While dragging: freeze text selection and keep the cursor everywhere. */
+body.doubt-resizing,
+body.doubt-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* Doubt bubbles host the same nova-visual renderer; give it the full
+   bubble width and let the container query in nova-visual.css stack
+   the columns instead of squeezing them. */
+.doubt-bubble {
+  min-width: 0;
+}
+
+.doubt-bubble .nova-visual {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.doubt-bubble .visual-message {
+  min-width: 0;
+}
+
+/* Tablet / phone: the panel is a full-screen drawer, so the handle is
+   hidden and the inline width is not applied (JS gates on ≥901 px). */
+@media (max-width: 900px) {
+  .doubt-resize {
+    display: none;
+  }
+}

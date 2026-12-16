@@ -1,0 +1,51 @@
+﻿/* Follow-up suggestion chips under the latest assistant reply. */
+
+.msg-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 720px;
+}
+
+.msg-suggestion {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 162, 255, 0.32);
+  background: rgba(59, 94, 190, 0.14);
+  color: #dbe4ff;
+  font-size: 12.5px;
+  line-height: 1.25;
+  cursor: pointer;
+  max-width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.msg-suggestion:hover:not(:disabled) {
+  background: rgba(59, 94, 190, 0.28);
+  border-color: rgba(122, 162, 255, 0.55);
+  color: #fff;
+}
+
+.msg-suggestion:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.msg-suggestion:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (max-width: 520px) {
+  .msg-suggestions {
+    gap: 6px;
+  }
+
+  .msg-suggestion {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}

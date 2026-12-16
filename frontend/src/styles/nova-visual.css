@@ -1,0 +1,206 @@
+/* Nova visual — diagram rendering for ```nova-visual blocks.
+   Supports "steps" (linear sequence) and "columns" (side-by-side comparison).
+
+   Sizing is CONTENT-DRIVEN: .nova-visual is a size container, so the
+   column grid reacts to the width of the box it's rendered inside
+   (chat bubble, doubt panel, narrow drawer) rather than the viewport.
+   That's what keeps "Block 4 / Line 1" from wrapping when the doubt
+   panel is only ~440 px wide. */
+
+.nova-visual {
+  container-type: inline-size;
+  container-name: novavis;
+}
+
+.nova-visual .nv-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e8ecf8;
+  margin: 8px 0 10px;
+  letter-spacing: 0.01em;
+}
+
+.nova-visual .nv-step {
+  margin-top: 10px;
+}
+
+.nova-visual .nv-step:first-of-type {
+  margin-top: 0;
+}
+
+.nova-visual .nv-caption {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #9aa6c4;
+  margin-bottom: 8px;
+}
+
+.nova-visual .nv-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nova-visual .nv-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 64px;
+  padding: 8px 12px;
+  border: 1px solid rgba(122, 162, 255, 0.32);
+  border-radius: 8px;
+  background: rgba(59, 94, 190, 0.18);
+}
+
+.nova-visual .nv-node-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #8f9cbe;
+}
+
+.nova-visual .nv-node-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #eaf0ff;
+}
+
+.nova-visual .nv-note {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #9aa6c4;
+}
+
+.nova-visual details.nv-raw {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #8f9cbe;
+}
+
+.nova-visual details.nv-raw summary {
+  cursor: pointer;
+  user-select: none;
+}
+
+.nova-visual details.nv-raw pre {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #c7d0e8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ *
+ * Side-by-side comparison columns
+ * ------------------------------------------------------------------ */
+
+.nova-visual .nv-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.nova-visual .nv-columns[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.nova-visual .nv-columns[data-cols="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.nova-visual .nv-column {
+  border: 1px solid rgba(122, 162, 255, 0.22);
+  border-radius: 10px;
+  padding: 10px 12px 12px;
+  background: rgba(59, 94, 190, 0.08);
+  min-width: 0;
+}
+
+.nova-visual .nv-column-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #eaf0ff;
+  margin-bottom: 4px;
+  letter-spacing: 0.01em;
+}
+
+.nova-visual .nv-column .nv-caption {
+  margin-bottom: 10px;
+}
+
+.nova-visual .nv-column .nv-nodes {
+  gap: 6px;
+}
+
+.nova-visual .nv-column .nv-node {
+  min-width: 52px;
+  padding: 6px 10px;
+}
+
+.nova-visual .nv-column .nv-node-value {
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------------ *
+ * CONTAINER queries — react to the card's own width, so the same
+ * 3-column visual stacks when it lives in a narrow doubt panel.
+ * ------------------------------------------------------------------ */
+
+/* Under ~560 px of card width: drop to two columns. */
+@container novavis (max-width: 560px) {
+  .nova-visual .nv-columns,
+  .nova-visual .nv-columns[data-cols="3"],
+  .nova-visual .nv-columns[data-cols="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Under ~380 px: stack single-column so labels stop wrapping. */
+@container novavis (max-width: 380px) {
+  .nova-visual .nv-columns,
+  .nova-visual .nv-columns[data-cols="3"],
+  .nova-visual .nv-columns[data-cols="4"] {
+    grid-template-columns: 1fr;
+  }
+
+  .nova-visual .nv-column {
+    padding: 8px 10px 10px;
+  }
+
+  .nova-visual .nv-node {
+    min-width: 48px;
+  }
+}
+
+/* Fallback for browsers without container queries (very old). */
+@supports not (container-type: inline-size) {
+  @media (max-width: 640px) {
+    .nova-visual .nv-columns,
+    .nova-visual .nv-columns[data-cols="3"],
+    .nova-visual .nv-columns[data-cols="4"] {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (max-width: 520px) {
+  .nova-visual .nv-node {
+    min-width: 54px;
+    padding: 7px 10px;
+  }
+
+  .nova-visual .nv-node-value {
+    font-size: 14px;
+  }
+}

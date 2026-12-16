@@ -1,0 +1,96 @@
+.splash {
+  min-height: 100vh; display: grid; place-items: center;
+  background: #000; color: #777; font-size: 14px;
+}
+
+.ob-page {
+  min-height: 100vh; display: grid; place-items: center;
+  padding: 24px; background: #000;
+}
+.ob-card {
+  width: 100%; max-width: 580px;
+  background: #0b0b0d; border: 1px solid rgba(255,255,255,.08);
+  border-radius: 22px; padding: 28px 30px 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+}
+.ob-top { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.ob-dot {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, var(--accent, #8b7cff) 55%, #2a2250);
+  box-shadow: 0 0 18px var(--accent, #8b7cff);
+}
+.ob-progress { flex: 1; display: flex; gap: 6px; }
+.ob-progress span { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.1); transition: background .3s; }
+.ob-progress span.on { background: var(--accent, #8b7cff); }
+.ob-skip { background: none; border: 0; color: #888; font-size: 13px; cursor: pointer; }
+.ob-skip:hover { color: #fff; }
+
+.ob-card h1 { font-size: 26px; margin: 0 0 6px; color: #fff; font-weight: 650; letter-spacing: -.02em; }
+.ob-sub { color: #8a8a93; margin: 0 0 20px; font-size: 14.5px; line-height: 1.5; }
+
+.ob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 20px; }
+.ob-option {
+  text-align: left; padding: 14px 16px; border-radius: 14px; cursor: pointer;
+  background: #121216; border: 1px solid rgba(255,255,255,.08); color: #ddd;
+  display: flex; flex-direction: column; gap: 3px; transition: all .15s;
+}
+.ob-option strong { font-size: 14.5px; color: #fff; font-weight: 600; }
+.ob-option span { font-size: 12.5px; color: #80808a; }
+.ob-option:hover { border-color: rgba(255,255,255,.25); }
+.ob-option.sel {
+  border-color: var(--accent, #8b7cff);
+  background: rgba(139,124,255,.1);
+  box-shadow: 0 0 0 1px var(--accent, #8b7cff) inset;
+}
+
+.ob-label { display: block; font-size: 12.5px; color: #8a8a93; margin: 16px 0 7px; }
+.ob-input {
+  width: 100%; padding: 11px 14px; border-radius: 12px; font: inherit; font-size: 14.5px;
+  background: #121216; border: 1px solid rgba(255,255,255,.1); color: #fff; outline: none;
+  color-scheme: dark;
+}
+.ob-input:focus { border-color: var(--accent, #8b7cff); }
+.ob-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+
+.ob-error {
+  margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-size: 13px;
+  background: rgba(255,80,80,.1); color: #ff8b8b; border: 1px solid rgba(255,80,80,.25);
+}
+
+.ob-nav { display: flex; justify-content: space-between; margin-top: 26px; }
+.ob-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px; border-radius: 12px; border: 0; cursor: pointer;
+  background: #fff; color: #000; font-weight: 600; font-size: 14px;
+}
+.ob-btn.ghost { background: transparent; color: #aaa; border: 1px solid rgba(255,255,255,.12); }
+.ob-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+/* chips (shared) */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+  background: #121216; border: 1px solid rgba(255,255,255,.1); color: #bbb;
+  transition: all .15s;
+}
+button.chip:hover { border-color: rgba(255,255,255,.3); color: #fff; }
+.chip-on { background: rgba(139,124,255,.14); border-color: rgba(139,124,255,.5); color: #fff; }
+.chip button { background: none; border: 0; color: inherit; display: grid; place-items: center; cursor: pointer; padding: 0; opacity: .7; }
+.chip button:hover { opacity: 1; }
+
+.chipinput-box {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  padding: 9px 11px; border-radius: 12px; min-height: 46px;
+  background: #121216; border: 1px solid rgba(255,255,255,.1);
+}
+.chipinput-box:focus-within { border-color: var(--accent, #8b7cff); }
+.chipinput-box input {
+  flex: 1; min-width: 120px; background: none; border: 0; outline: 0;
+  color: #fff; font: inherit; font-size: 14.5px;
+}
+.chipinput-suggest { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+
+@media (max-width: 520px) {
+  .ob-card { padding: 22px 18px; }
+  .ob-grid, .ob-row { grid-template-columns: 1fr; }
+}

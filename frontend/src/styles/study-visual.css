@@ -1,0 +1,201 @@
+.study-visual {
+  width: 100%;
+  min-width: 0;
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid #3a3a45;
+  border-radius: 16px;
+  background: #17171c;
+  color: #f3f3f6;
+  box-sizing: border-box;
+}
+
+.study-visual-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 13px;
+}
+
+.study-visual-head > span {
+  flex-shrink: 0;
+  color: #b5b5c0;
+  white-space: nowrap;
+}
+
+.study-visual-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.study-visual-title svg {
+  flex-shrink: 0;
+  color: #aaa1ff;
+}
+
+.study-visual-diagram-wrap {
+  overflow-x: auto;
+  margin: 18px 0;
+  padding: 16px 4px;
+  border-radius: 12px;
+  background: #101015;
+}
+
+.study-visual-diagram {
+  display: flex;
+  align-items: flex-end;
+  justify-content: safe center;
+  width: max-content;
+  min-width: 100%;
+}
+
+.study-visual-part {
+  display: flex;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.study-visual-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 110px;
+}
+
+.study-visual-node-label {
+  max-width: 100%;
+  color: #c5c5d0;
+  font-size: 12px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.study-visual-node-value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px;
+  border: 1px solid #6e799c;
+  border-radius: 10px;
+  background: #202b40;
+  color: #f3f4ff;
+  box-sizing: border-box;
+  text-align: center;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.study-visual-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  min-height: 64px;
+  color: #56d18a;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.study-visual-caption {
+  margin: 12px 0 16px;
+  color: #e7e7ee;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.study-visual-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.study-visual-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #44444e;
+  border-radius: 999px;
+  background: #23232a;
+  color: #f2f2f6;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.study-visual-controls button:hover:not(:disabled) {
+  border-color: #8c84d5;
+  background: #30303b;
+}
+
+.study-visual-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.study-visual-controls button:focus-visible {
+  outline: 2px solid #aaa1ff;
+  outline-offset: 2px;
+}
+
+.study-visual-loading {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid #363642;
+  border-radius: 12px;
+  color: #b8b5d3;
+  font-size: 13px;
+}
+
+.study-visual-invalid {
+  margin: 12px 0;
+  color: #e6c89c;
+  font-size: 13px;
+}
+
+.study-visual-fallback {
+  max-width: 100%;
+  max-height: 280px;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid #393941;
+  border-radius: 10px;
+  background: #0b0b0e;
+  color: #d7d7df;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+/* Let visual cards make use of the available chat width. */
+.msg.assistant .bubble:has(.study-visual) {
+  width: min(100%, 640px);
+}
+
+@media (max-width: 520px) {
+  .study-visual {
+    padding: 12px;
+  }
+
+  .study-visual-node {
+    width: 92px;
+  }
+
+  .study-visual-arrow {
+    width: 32px;
+    font-size: 22px;
+  }
+
+  .study-visual-head {
+    gap: 8px;
+  }
+}
